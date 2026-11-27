@@ -114,6 +114,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   box-shadow:0 6px 16px rgba(47,111,237,.3);transition:all .25s;min-height:48px;
 }
 .btn-pill:hover{background:var(--blue-dark);transform:translateY(-2px)}
+/* Header phone pill fix (2026-11-27): in the header the pill is a flex item of
+   .nav-links, and the .nav-links a rule out-specifies .btn-pill, stripping the
+   pill's side padding; the tight 1200px nav row can then squeeze the pill so
+   the last digit of the number spills past the pill's right edge (white digit
+   on the white header). Pin the pill to its natural size and restore its
+   padding so the full number always sits inside the pill. */
+.nav-links a.btn-pill{flex:0 0 auto;padding:.85rem 1.6rem}
 .book-now-link{
   display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
   background:var(--copper);color:#fff!important;font-weight:700;font-size:.95rem;text-decoration:none;
