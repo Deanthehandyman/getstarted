@@ -625,3 +625,93 @@ a.card{text-decoration:none;color:inherit}
     gap: 1.75rem !important;
   }
 }
+
+/* ---------- T-032 Finishing Pass (2026-11-29) ---------- */
+/* Readable links inside dark hero & dark footer */
+.hero a:not(.btn):not(.btn-pill):not(.book-now-link){
+  color:#93C5FD;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.hero a:not(.btn):not(.btn-pill):not(.book-now-link):hover{color:#FFFFFF}
+footer a[style*="color: var(--primary)"]{color:#93C5FD!important}
+footer a:hover{color:#FFFFFF!important}
+
+/* Hero CTA row: clean wrap on mobile & desktop */
+.hero-cta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.85rem;
+  margin-top:2rem;
+  align-items:center;
+}
+.hero-cta-row .btn{margin-right:0!important}
+
+/* Apple-clean right-hand pricing/trust glass card in homepage hero */
+.hero-summary-card{
+  background:rgba(16,27,49,.68);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:20px;
+  padding:2rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+  color:#F6F1E7;
+}
+.hero-summary-card h2{
+  color:#FFFFFF;
+  font-size:1.35rem;
+  text-align:left;
+  margin-bottom:1.15rem;
+}
+.hero-stat-list{
+  list-style:none;
+  margin:0 0 1.4rem;
+  padding:0;
+  display:grid;
+  gap:.75rem;
+}
+.hero-stat-list li{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:.75rem;
+  padding-bottom:.65rem;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  font-size:.98rem;
+  color:rgba(246,241,231,.92);
+}
+.hero-stat-list li:last-child{border-bottom:none;padding-bottom:0}
+.hero-stat-list li::before{display:none!important;content:none!important}
+.hero-stat-val{
+  font-family:var(--mono);
+  font-weight:700;
+  color:#FFD166;
+  white-space:nowrap;
+}
+.hero-summary-foot{
+  font-size:.86rem;
+  color:rgba(246,241,231,.78);
+  margin:1rem 0 0;
+  line-height:1.5;
+}
+
+/* Fix static FAQ cards (faq-item containing h3/p directly) missing padding */
+.services-grid .faq-item{
+  padding:1.5rem 1.6rem;
+  margin-bottom:0;
+}
+.services-grid .faq-item h3{
+  color:var(--indigo);
+  margin-bottom:.6rem;
+}
+.services-grid .faq-item p{
+  color:var(--muted);
+  margin-bottom:0;
+}
+
+@media (max-width:992px){
+  .hero-cta-row{justify-content:center}
+  .hero-summary-card{text-align:left}
+  footer{padding-bottom:96px}
+}
