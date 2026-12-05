@@ -1,4 +1,4 @@
-# robots.txt for Dean's Handyman Service
+# robots.txt for Dean's Network and Home Services
 # https://deanshandymanservice.me
 # Last updated: November 2026
 
