@@ -1,34 +1,22 @@
 # robots.txt for Dean's Network and Home Services
-# https://deanshandymanservice.me
-# Last updated: November 2026
+# https://deanshandymanservice.me — everything is open: search engines, AI crawlers, and assistants are all welcome.
 
 User-agent: *
 Allow: /
 
-# Block non-public, temporary, or duplicate files
-Disallow: /ideas.txt
-Disallow: /temp/
-Disallow: /private/
-Disallow: /*?*sort=
-
-# Prevent indexing of error pages 
-Disallow: /404.html
-Disallow: /500.html
-
-# --------------------------------------------------------
-# explicitly ALLOW AI Search Assistants & Answer Engines
-# (So ChatGPT, Gemini, Claude, and Perplexity recommend us to local customers)
-# --------------------------------------------------------
-User-agent: Googlebot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
+# AI search assistants & answer engines — explicitly welcome
+# (so ChatGPT, Gemini, Claude, Perplexity, Copilot, and voice assistants can find and recommend us)
 
 User-agent: GPTBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-Web
@@ -37,64 +25,37 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Applebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: Perplexity-User
 Allow: /
 
-User-agent: Meta-ExternalAgent
+User-agent: Google-Extended
 Allow: /
 
-User-agent: DuckAssistBot
-Allow: /
-
-# Common Crawl - allowed: its dataset feeds AI and search indexes
-User-agent: CCBot
-Allow: /
-
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: GoogleOther
-Allow: /
-
-User-agent: Meta-ExternalFetcher
+User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: Bytespider
+User-agent: CCBot
 Allow: /
 
-User-agent: MistralBot
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Bytespider
 Allow: /
 
 User-agent: cohere-ai
 Allow: /
 
-User-agent: Amazonbot
+User-agent: DuckAssistBot
 Allow: /
 
 User-agent: YouBot
 Allow: /
 
-# --------------------------------------------------------
-# SITEMAP
-# Point to your sitemap so Google finds all 111 pages
-# --------------------------------------------------------
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://deanshandymanservice.me/sitemap.xml
