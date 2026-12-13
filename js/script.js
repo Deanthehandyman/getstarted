@@ -68,3 +68,36 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+// Staggered scroll reveals (crew #4). The hidden start state (.rv) is added
+// here in JS only — with JS off nothing is ever hidden — and the whole block
+// is skipped under prefers-reduced-motion. Elements already on screen at
+// load are left untouched (no flash). Transform/opacity only, so no layout
+// shift; classes are removed again after each reveal so the elements' own
+// hover transitions behave exactly as before.
+document.addEventListener('DOMContentLoaded', function() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = document.querySelectorAll('.service-card:not([data-aos]), .faq-item:not([data-aos]), .city-card:not([data-aos]), .trust-badge');
+    if (!els.length) return;
+    var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (!e.isIntersecting) return;
+            var el = e.target;
+            io.unobserve(el);
+            el.classList.add('rv-in');
+            setTimeout(function() {
+                el.classList.remove('rv', 'rv-in');
+                el.style.transitionDelay = '';
+            }, 1100);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function(el) {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+        var p = el.parentNode;
+        p.__rvi = (p.__rvi || 0) + 1;
+        el.style.transitionDelay = Math.min((p.__rvi - 1) * 70, 350) + 'ms';
+        el.classList.add('rv');
+        io.observe(el);
+    });
+});

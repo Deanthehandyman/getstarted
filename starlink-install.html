@@ -428,6 +428,42 @@
             </div>
         </section>
 
+        <!-- Ballpark Estimator Section -->
+        <section class="section est-sec">
+            <div class="container">
+                <div class="est" id="estimator">
+                    <h2>Build your ballpark</h2>
+                    <p class="est-sub">Three quick taps and your install builds itself, line by line, from the same prices in the cards above. Nothing bundled, nothing padded.</p>
+                    <div class="est-step">
+                        <p class="est-q">1 &middot; Where is the dish going?</p>
+                        <div class="est-opts" data-step="mount">
+                            <button type="button" data-v="roof">Roof or wall</button>
+                            <button type="button" data-v="pole">Tall pole</button>
+                            <button type="button" data-v="ground">Ground mount</button>
+                        </div>
+                    </div>
+                    <div class="est-step">
+                        <p class="est-q">2 &middot; Want the cable hidden inside the wall?</p>
+                        <div class="est-opts" data-step="drop">
+                            <button type="button" data-v="yes">Yes &mdash; wall drop</button>
+                            <button type="button" data-v="no">No &mdash; standard run</button>
+                        </div>
+                    </div>
+                    <div class="est-step">
+                        <p class="est-q">3 &middot; Need Wi-Fi out at a shop or barn too?</p>
+                        <div class="est-opts" data-step="shop">
+                            <button type="button" data-v="yes">Yes</button>
+                            <button type="button" data-v="no">No</button>
+                        </div>
+                    </div>
+                    <div class="est-out" aria-live="polite">
+                        <p class="est-hint">Your itemized ballpark builds here as you tap &mdash; every line a real price from my rate book.</p>
+                    </div>
+                    <noscript><p class="est-hint" style="margin-top: 1rem;">Every price is in the cards above &mdash; and your exact quote always comes in writing before any work starts.</p></noscript>
+                </div>
+            </div>
+        </section>
+
         <!-- Trust / Expertise Section -->
         <section class="section" style="background: var(--dark, #1e293b); color: white; text-align: center;">
             <div class="container">
@@ -522,6 +558,44 @@ Pay by cash or check and take 3% off.
         });
     </script>
     <script src="js/script.js" defer></script>
+    <script>
+    // Ballpark estimator (crew #5) — itemized lines only: never a summed
+    // total, never a trip fee. PRICE DATA lives in this one block; every
+    // figure is already published in the pricing cards on this page.
+    (function(){
+    var P={install:350,mount:40,drop:75,bridge:400};
+    var root=document.getElementById("estimator");if(!root)return;
+    var out=root.querySelector(".est-out"),S={};
+    function lines(){
+      var L=[["Starlink standard install","$"+P.install]];
+      if(S.mount==="roof")L.push(["Roof / wall mount, supplied by me","+$"+P.mount]);
+      else if(S.mount==="pole")L.push(["Tall pole mount","priced in your written quote"]);
+      else if(S.mount==="ground")L.push(["Ground mount","priced in your written quote"]);
+      if(S.drop==="yes")L.push(["Wall drop — cable hidden in the wall","+$"+P.drop]);
+      if(S.shop==="yes")L.push(["Wireless bridge to the shop / barn","$"+P.bridge+" flat labor + hardware at shelf price + $29/unit"]);
+      return L;
+    }
+    function render(){
+      var L=lines(),h="<h3>Your itemized ballpark</h3><ul class=\"est-list\">";
+      L.forEach(function(x){h+="<li><span>"+x[0]+"</span><span class=\"est-price\">"+x[1]+"</span></li>"});
+      h+="</ul>";
+      if(S.mount&&S.drop&&S.shop){
+        h+="<p class=\"est-frame\">That's a ballpark — your exact quote comes in writing before any work starts.</p>";
+        h+="<div class=\"est-cta\"><a class=\"btn btn-accent\" href=\"sms:+12819179914\">Text Dean</a><a class=\"btn btn-primary\" href=\"tel:+12819179914\">Call (281) 917-9914</a></div>";
+      }
+      out.innerHTML=h;
+    }
+    root.querySelectorAll(".est-opts").forEach(function(g){
+      g.addEventListener("click",function(e){
+        var b=e.target.closest("button");if(!b)return;
+        S[g.getAttribute("data-step")]=b.getAttribute("data-v");
+        g.querySelectorAll("button").forEach(function(x){x.classList.toggle("sel",x===b)});
+        render();
+      });
+    });
+    render();
+    })();
+    </script>
 
 <div class="contact-bar" aria-label="Quick contact bar">
 <a class="cb-call" href="tel:+12819179914">Call (281) 917-9914</a>
