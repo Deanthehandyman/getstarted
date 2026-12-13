@@ -155,8 +155,6 @@
         </div>
     </header>
 
-<a href="tel:2819179914" class="mobile-fab" aria-label="Call Now">📞</a>
-<a href="sms:+12819179914" class="mobile-fab mobile-fab-text" aria-label="Text Us Now">💬</a>
 
 <main>
 <section class="hero">
@@ -187,7 +185,7 @@
 <a href="tel:2819179914" class="btn btn-primary" style="font-size:1.1rem;padding:.95rem 2.1rem;">Call or Text (281) 917-9914</a>
 </div>
 <div style="margin-top: 1.25rem;">
-<a href="https://share.google/Se6vbM5HnJzDz1dah" target="_blank" rel="noopener" style="background: rgba(34,197,94,0.2); color: #86EFAC; padding: 0.5rem 1rem; border-radius: 50px; display: inline-block; font-weight: 700; font-size: 0.9rem; text-decoration: none;">★★★★★ 5.0 · 14 Google reviews</a>
+<a href="https://share.google/Se6vbM5HnJzDz1dah" target="_blank" rel="noopener" style="background: rgba(34,197,94,0.2); color: #86EFAC; padding: 0.5rem 1rem; border-radius: 50px; display: inline-block; font-weight: 700; font-size: 0.9rem; text-decoration: none;">★★★★★ 5.0 · 16 Google reviews</a>
 </div>
 </div>
 
@@ -205,6 +203,17 @@
 <p class="hero-summary-foot">Pay by cash or check and take <strong>3% off</strong> — my way of sharing the card fees I don't have to pay. Jobs $250 and under are paid on completion.</p>
 </aside>
 
+</div>
+</section>
+
+<section class="area-check-sec">
+<div class="container">
+<div class="area-check">
+<h2>Do I Work in Your Area?</h2>
+<p class="ac-sub">Type your town or ZIP &mdash; I&rsquo;ll tell you straight.</p>
+<input id="ac-in" type="text" autocomplete="off" placeholder="Town or ZIP &mdash; try Winnsboro or 75686" aria-label="Enter your town or ZIP code">
+<p class="ac-result" id="ac-out">Home turf: Pittsburg, Mount Pleasant, Gilmer, Daingerfield, Winnsboro, Longview, Tyler, Texarkana &amp; all of East Texas &mdash; and I travel nationwide for big installs.</p>
+</div>
 </div>
 </section>
 
@@ -313,7 +322,7 @@
 <span style="font-size: 1.5rem; color: #E8A020; letter-spacing: 0.12em;" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
 </div>
 <h2 style="margin-bottom: 0.75rem;">What My Customers Say</h2>
-<p style="font-size: 1.15rem; color: #475569;"><strong>5.0 out of 5</strong> &middot; based on <strong>14 Google reviews</strong></p>
+<p style="font-size: 1.15rem; color: #475569;"><strong><span data-count="5" data-dec="1">5.0</span> out of 5</strong> &middot; based on <strong><span data-count="16">16</span> Google reviews</strong></p>
 </div>
 <div class="services-grid">
 <div class="service-card" style="border-top: 4px solid #E8A020;">
@@ -354,7 +363,7 @@
 </div>
 </div>
 <div style="text-align: center; margin-top: 2.5rem;">
-<a href="https://share.google/Se6vbM5HnJzDz1dah" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">See All 14 Reviews on Google</a>
+<a href="https://share.google/Se6vbM5HnJzDz1dah" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">See All 16 Reviews on Google</a>
 </div>
 </div>
 </section>
@@ -441,5 +450,28 @@ Pay by cash or check and take 3% off.
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="js/script.js"></script>
 
- </body>
+ 
+<div class="contact-bar" aria-label="Quick contact bar">
+<a class="cb-call" href="tel:+12819179914">Call (281) 917-9914</a>
+<a class="cb-text" href="sms:+12819179914">Text Dean</a>
+</div>
+<script>
+(function(){
+var T="antlers,ashdown,athens,atlanta,avinger,big sandy,bonham,bossier city,broken bow,canton,carthage,cason,center,clarksville,commerce,cooper,daingerfield,de queen,denison,durant,forney,gainesville,gilmer,gladewater,grand saline,greenville,haughton,hawkins,henderson,homer,hope,hughes springs,hugo,idabel,jefferson,kilgore,leesburg,lindale,linden,lone star,longview,magnolia,mansfield,marshall,minden,mineola,mount pleasant,mt pleasant,nacogdoches,naples,nashville,omaha,ore city,palestine,paris,pittsburg,pottsboro,prescott,rockwall,royse city,sherman,shreveport,springhill,sulphur bluff,sulphur springs,terrell,texarkana,tyler,valliant,van,vivian,white oak,whitesboro,wills point,winfield,winnsboro".split(","),i=document.getElementById("ac-in"),o=document.getElementById("ac-out");
+if(i&&o){var D=o.textContent,Y="Yes \u2014 you're in my standard area.",N="Not local, but I travel nationwide for big installs \u2014 and Virtual Help works anywhere.";
+i.addEventListener("input",function(){var v=i.value.trim().toLowerCase().replace(/\s+(tx|texas|ok|ar|la)$/,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ");
+if(!v){o.textContent=D;return}
+if(/^\d+$/.test(v)){o.textContent=/^(754|755|756|757)/.test(v)?Y:N;return}
+var h=T.indexOf(v)>-1||T.some(function(t){return v.length>2&&t.indexOf(v)==0});
+o.textContent=h?Y:N;});}
+var E=document.querySelectorAll("[data-count]");
+if(E.length&&!("matchMedia"in window&&matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver"in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+var el=e.target,t=parseFloat(el.getAttribute("data-count")),d=el.hasAttribute("data-dec"),s=null;
+function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/1100,1);el.textContent=d?(t*p).toFixed(1):Math.round(t*p);if(p<1)requestAnimationFrame(f)}
+requestAnimationFrame(f);})},{threshold:.4});
+E.forEach(function(el){io.observe(el)});}
+})();
+</script>
+</body>
 </html>
