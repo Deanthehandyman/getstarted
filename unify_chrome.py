@@ -47,7 +47,7 @@ def footer(prefix):
         <div class="container">
             <div>
                 <h4>Dean's Handyman Service</h4>
-                <p>Pittsburg, TX 75686<br>Based in Camp County — Starlink installs across TX, AR, LA &amp; OK (free within 20 mi; trip bands to ~110 mi; farther quoted up front)<br>Handyman work in the Pittsburg area (first 40 round-trip miles included in the $150 minimum, then $1/mi)<br>Professional tradesman with industrial training</p>
+                <p>Pittsburg, TX 75686<br>Based in Camp County — Starlink installs across TX, AR, LA &amp; OK (free within 20 mi; trip bands to ~110 mi; farther quoted up front)<br>Handyman work in the Pittsburg area (first 20 round-trip miles included in the $150 minimum, then $1.50/mi)<br>Professional tradesman with industrial training</p>
             </div>
             <div>
                 <h4>Quick Links</h4>
